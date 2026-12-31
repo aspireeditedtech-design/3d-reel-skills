@@ -78,5 +78,6 @@ footer{background:var(--night);color:var(--moon);padding-block:44px}footer p+p{m
  #items{grid-template-columns:minmax(0,1fr)}
  .buy .band{min-height:0;padding-bottom:75vw}
 }
-@media(max-aspect-ratio:1/1){.stage img,.stage canvas{object-position:50% 100%}.say{top:82px}.say p{margin-top:12px}.acts{margin-top:18px}}
+@media(max-aspect-ratio:5/4){.stage img,.stage canvas{object-position:25% 100%}}
+@media(max-aspect-ratio:5/8){.stage img,.stage canvas{object-position:50% 100%}.say{top:82px}.say p{margin-top:12px}.acts{margin-top:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero{height:auto}#sayNight{display:none}*{transition:none!important}}

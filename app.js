@@ -97,7 +97,7 @@ document.querySelectorAll('.strip video').forEach(v => still ? v.controls = true
 const N = 94, hero = $('#hero'), cv = $('#scrub'), cx = cv.getContext('2d'), top = document.querySelector('header'), day = $('#sayDay'), night = $('#sayNight');
 let set = '', pics = [], cur = 0, want = 0, raf = 0;
 async function load() { // one packed file per screen shape; frames are shown as they arrive
-  const s = innerWidth <= innerHeight ? 'tall' : 'wide'; if (s === set) return; set = s; const mine = pics = [];
+  const s = innerWidth/innerHeight <= 5/8 ? 'tall' : 'wide'; if (s === set) return; set = s; const mine = pics = [];
   try {
     const rd = (await fetch(`media/${s}.bin`)).body.getReader(); let buf = new Uint8Array(1 << 20), len = 0, at = 0, list = null, k = 0;
     for (;;) {
@@ -116,7 +116,7 @@ function paint() {
   const i = Math.round(cur); let im; for (let d = 0; d < N && !im; d++) im = pics[i-d] || pics[i+d]; if (!im) return;
   const r = Math.min(devicePixelRatio || 1, 2), w = Math.round(cv.clientWidth*r), h = Math.round(cv.clientHeight*r); if (!w) return;
   if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
-  const z = Math.max(w/im.width, h/im.height), px = set === 'tall' ? .5 : .7; cx.drawImage(im, (w-im.width*z)*px, h-im.height*z, im.width*z, im.height*z);
+  const z = Math.max(w/im.width, h/im.height), px = set === 'tall' ? .5 : innerWidth/innerHeight <= 5/4 ? .25 : .7; cx.drawImage(im, (w-im.width*z)*px, h-im.height*z, im.width*z, im.height*z);
 }
 const fade = (el,v) => { el.style.opacity = v; el.style.visibility = v < .02 ? 'hidden' : 'visible'; };
 function tick() { cur += (want-cur)*.22; if (Math.abs(want-cur) < .05) cur = want; paint(); raf = cur === want ? 0 : requestAnimationFrame(tick); }

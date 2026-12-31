@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D Reel Skills for Claude</title>
+<meta name="description" content="Two skills for Claude Code that build finished vertical 3D reels: one from short typed commands, one from a voiceover and script.">
+<meta property="og:title" content="3D Reel Skills for Claude">
+<meta property="og:description" content="Type a few lines or bring a voiceover. Claude builds the 3D reel.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aspireeditedtech-design.github.io/3d-reel-skills/media/share.jpg">
+<meta property="og:url" content="https://aspireeditedtech-design.github.io/3d-reel-skills/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#watch">Skip to the reel</a>
+<header id="top">
+  <a class="name" href="#top">3D Reel Skills</a>
+  <nav aria-label="Main"><a href="#watch">Watch</a><a href="#inside">What you get</a><a href="#needs">Requirements</a><a href="#faq">Questions</a></nav>
+  <a class="btn small" data-buy href="#buy">Buy the skills</a>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <div class="stage">
+    <picture><source media="(max-aspect-ratio: 1/1)" srcset="media/tall-day.webp"><img id="poster" src="media/wide-day.webp" alt="A miniature factory with three striped chimneys on a white studio table. As you scroll, a town grows in front of it and night falls."></picture>
+    <canvas id="scrub" aria-hidden="true"></canvas>
+    <div class="say" id="sayDay">
+      <h1>Tell Claude the idea. Get&nbsp;back a 3D&nbsp;reel.</h1>
+      <p>Two skills for Claude Code. One turns short typed lines into a 3D world that changes on command. The other turns a voiceover into a full 3D story.</p>
+      <p class="acts"><a class="btn" data-buy href="#buy">Buy the skills</a><a class="btn line" href="#watch">Watch the demo</a></p>
+    </div>
+    <div class="say" id="sayNight">
+      <h2>You scrolled a town into existence.</h2>
+      <p>This is a real scene from a finished reel, rendered again wide for this page. Houses, trucks, trees and lamps are all built by code.</p>
+    </div>
+  </div>
+</section>
+
+<section class="night band" id="watch">
+  <div class="wrap">
+    <div class="head"><h2>One line built this fort</h2>
+    <p>Then a few more made it rain, broke it apart and cut it open. Play the reel, or tap a command to jump to it.</p></div>
+    <div class="player">
+      <div class="screen">
+        <video id="reel" src="media/fort.mp4" poster="media/fort.webp" preload="metadata" playsinline controls aria-label="Finished reel: a Rajasthan fort that changes with each typed command, English voice, 16 seconds"></video>
+        <button id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>Play with sound</button>
+      </div>
+      <ol id="lines" tabindex="0" aria-label="Commands in the reel"></ol>
+    </div>
+    <div class="second">
+      <div class="head"><h2>One voiceover told this story</h2>
+      <p>The Randhir Verma reel: a chowk in Dhanbad, a bank robbery in 1991, and the police officer who went up the stairs. A calendar, a phone and six bullets carry the story between the big scenes.</p>
+      <p>Real photos can go inside the 3D world too, like the postage stamp near the end. The captions and the live clip at the end were added in the edit.</p></div>
+      <div class="screen"><video id="reel2" src="media/reel2.mp4" poster="media/reel2.webp" preload="none" playsinline controls aria-label="Finished reel about Randhir Verma, Hindi voice with captions, 60 seconds"></video></div>
+    </div>
+  </div>
+</section>
+
+<section class="looks" aria-labelledby="looksT">
+  <div class="band headband"><div class="wrap head"><h2 id="looksT">Every shot changes something</h2>
+  <p>A palace decays, coal catches fire. The viewer understands it with the sound off.</p></div></div>
+  <div class="strip" id="strip"></div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <div class="head"><h2>How a reel gets made</h2><p>You talk to Claude in plain English, Hindi or Hinglish. It runs the steps and shows you pictures before the long render.</p></div>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<section class="band teal" id="inside">
+  <div class="wrap two">
+    <div class="head"><h2>Two skills in the pack</h2>
+    <p>Each is a folder for Claude Code: instructions Claude follows, the code it builds with, and working examples it can copy from.</p>
+    <p class="note"><strong>Not included:</strong> the rigged people and animals seen in some story demos, and the songs in the demo reels. The people are third-party models. Without them the story skill uses simpler built-in figures, or you can bring your own models and Claude will rig them.</p></div>
+    <div id="items"></div>
+  </div>
+</section>
+
+<section class="band" id="needs">
+  <div class="wrap two">
+    <div class="head"><h2>Check your computer first</h2><p>The skills run on your own machine. They have been used only on Apple Silicon Macs, so please don’t buy them for Windows or an Intel Mac.</p></div>
+    <table><tbody id="reqs"></tbody></table>
+  </div>
+</section>
+
+<section class="buy" id="buy">
+  <img src="media/wide-night.webp" alt="" loading="lazy">
+  <div class="band"><div class="wrap">
+    <h2>Make your next reel in 3D</h2>
+    <p class="price" id="price" hidden></p>
+    <p id="priceNote">Message us on WhatsApp for the price. Tell us which Mac you have and what kind of reels you make.</p>
+    <p class="acts"><a class="btn" id="buyBtn" href="https://wa.me/917717777075">Ask for the price on WhatsApp</a><a class="btn line" id="askBtn" href="https://wa.me/917717777075" hidden>Ask a question first</a></p>
+  </div></div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap two">
+    <div class="head"><h2>Questions</h2></div>
+    <div id="qs"></div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <p><strong>3D Reel Skills</strong> by Aspire Edit &amp; Marketing</p>
+  <p><a id="ftWa" href="https://wa.me/917717777075">WhatsApp</a> <a id="ftIg" href="https://instagram.com/edit_aspire">Instagram</a></p>
+  <p class="fine">An independent product, not made or endorsed by Anthropic or the Blender Foundation. Claude is a trademark of Anthropic.</p>
+</div></footer>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
